@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ODS — seu servidor de IA privado com um comando</title>
-<meta name="description" content="ODS (Osmantic Deployment System) transforma seu PC, Mac ou Linux num servidor de IA privado: inferência local, chat, dashboard, voz, agentes, workflows, RAG e geração de imagem — instalados com um comando.">
+<meta name="description" content="ODS (Osmantic Deployment System) transforma seu PC, Mac ou Linux num servidor de IA privado: inferência local, chat, dashboard, voz, agentes, workflows, RAG e geraçêo de imagem — instalados com um comando.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -117,24 +117,24 @@
     <div>
       <span class="chip">Osmantic Deployment System</span>
       <h1>Seu servidor de IA <span class="amb">privado</span>, com um comando</h1>
-      <p class="lead">O ODS transforma seu PC, Mac ou Linux num servidor de IA completo: modelos locais, chat, dashboard, voz, agentes, RAG e geração de imagem — sem nuvem, sem assinatura.</p>
+      <p class="lead">O ODS transforma seu PC, Mac ou Linux num servidor de IA completo: modelos locais, chat, dashboard, voz, agentes, RAG e geraçêo de imagem — sem nuvem, sem assinatura.</p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
         <a class="btn ghost" href="https://github.com/inematds/ODS" target="_blank" rel="noopener">Ver no GitHub</a>
       </div>
     </div>
-    <figure><img src="assets/hero.png" alt="Ilustração do ODS — servidor de IA local"></figure>
+    <figure><img src="assets/hero.png" alt="Ilustraçêo do ODS — servidor de IA local"></figure>
   </div>
 </header>
 
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
   <h2>Uma stack de IA 100% local, montada pra você</h2>
-  <p class="sub">Em vez de instalar e amarrar na mão llama-server, Open WebUI, n8n, ComfyUI e ferramentas de privacidade, o ODS instala e conecta tudo de uma vez — e seus prompts e dados ficam na sua máquina.</p>
+  <p class="sub">Em vez de instalar e amarrar na mêo llama-server, Open WebUI, n8n, ComfyUI e ferramentas de privacidade, o ODS instala e conecta tudo de uma vez — e seus prompts e dados ficam na sua máquina.</p>
   <div class="grid g3">
     <div class="card"><h3>⚡ Um comando</h3><p>Instalador único pra Linux, macOS (Apple Silicon) e Windows (WSL2). Detecta sua GPU (NVIDIA/AMD), escolhe o tier de modelos certo e sobe a stack em Docker.</p></div>
-    <div class="card"><h3>🔒 Privado por padrão</h3><p>Nada de nuvem obrigatória: inferência, chat, RAG e imagem rodam no seu hardware, com serviços presos em 127.0.0.1. Modo cloud/híbrido (OpenAI, Anthropic) é opcional.</p></div>
-    <div class="card"><h3>🧩 24+ serviços extensíveis</h3><p>Chat estilo ChatGPT, dashboard de controle, voz, agentes, workflows (n8n), busca privada e geração de imagem — cada um é uma extensão com manifest, ativável pelo dashboard.</p></div>
+    <div class="card"><h3>🔒 Privado por padrêo</h3><p>Nada de nuvem obrigatória: inferência, chat, RAG e imagem rodam no seu hardware, com serviços presos em 127.0.0.1. Modo cloud/híbrido (OpenAI, Anthropic) é opcional.</p></div>
+    <div class="card"><h3>🧩 24+ serviços extensíveis</h3><p>Chat estilo ChatGPT, dashboard de controle, voz, agentes, workflows (n8n), busca privada e geraçêo de imagem — cada um é uma extensêo com manifest, ativável pelo dashboard.</p></div>
   </div>
 </div></section>
 
@@ -144,7 +144,7 @@
   <p class="sub">O instalador roda 13 fases sequenciais: detecta o hardware, mapeia pro tier de modelos, monta o Docker Compose em camadas (base + overlay de GPU + extensões) e sobe tudo.</p>
   <div class="flow">
     <span>install.sh</span><span class="arr">→</span>
-    <span>Detecção de GPU</span><span class="arr">→</span>
+    <span>Detecçêo de GPU</span><span class="arr">→</span>
     <span>Tier de modelos</span><span class="arr">→</span>
     <span>Compose base + overlay</span><span class="arr">→</span>
     <span>Download de modelos</span><span class="arr">→</span>
@@ -178,7 +178,7 @@
 
   <div class="step"><div class="b">2</div><div>
     <h3>Abra o chat</h3>
-    <p>Terminada a instalação, o Open WebUI (chat estilo ChatGPT) já está no ar.</p>
+    <p>Terminada a instalaçêo, o Open WebUI (chat estilo ChatGPT) já está no ar.</p>
 <pre><span class="k">xdg-open</span> <span class="s">http://localhost:3000</span>  <span class="c"># chat · API llama-server em localhost:11434</span></pre>
   </div></div>
 
@@ -210,7 +210,7 @@
   <h2>O que vem na caixa</h2>
   <p class="sub">Extensões bundladas, cada uma com manifest próprio — ative o que quiser.</p>
   <div class="phase"><div class="tag">Core</div><div class="d"><strong>Inferência + Chat + Dashboard</strong><span>llama-server (modelos GGUF por tier de GPU), Open WebUI e dashboard de controle com API FastAPI.</span></div></div>
-  <div class="phase"><div class="tag">Criar</div><div class="d"><strong>Imagem e voz</strong><span>Geração de imagem local (ComfyUI) e ferramentas de voz — sem mandar prompt pra API hospedada.</span></div></div>
+  <div class="phase"><div class="tag">Criar</div><div class="d"><strong>Imagem e voz</strong><span>Geraçêo de imagem local (ComfyUI) e ferramentas de voz — sem mandar prompt pra API hospedada.</span></div></div>
   <div class="phase"><div class="tag">Automatizar</div><div class="d"><strong>Agentes, workflows e RAG</strong><span>n8n para automações, agentes que chamam ferramentas, busca privada e retrieval sobre seus documentos.</span></div></div>
   <div class="phase"><div class="tag">Operar</div><div class="d"><strong>Privacidade e observabilidade</strong><span>Auth de serviços, segredos, diagnósticos (ods doctor), health checks e atualizações — tudo local.</span></div></div>
 </div></section>

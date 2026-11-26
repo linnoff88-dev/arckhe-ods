@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # ODS
 
@@ -466,4 +466,4 @@ Apache 2.0 â€” Use it, modify it, ship it. See [LICENSE](LICENSE).
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto  - ARCKHÉe
