@@ -23,7 +23,7 @@ else
     show_phase 4 6 "Downloading Modules" "~5-10 minutes"
 fi
 
-# Build image list with cinematic labels
+# Build image list with cARCKHÉtic labels
 # Format: "image|friendly_name"
 PULL_LIST=()
 if [[ "$GPU_BACKEND" == "amd" ]]; then

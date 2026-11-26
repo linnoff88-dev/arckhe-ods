@@ -44,7 +44,7 @@ else
     log "[DRY RUN] Would write mode metadata to $INSTALL_DIR"
 fi
 
-# Show the cinematic success card
+# Show the cARCKHÉtic success card
 show_success_card "http://localhost:3000" "http://localhost:3001" "$LOCAL_IP"
 
 # Mark the setup wizard as already completed for fresh installs. The
