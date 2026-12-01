@@ -28,7 +28,7 @@ A configuração de servidores de IA e homelabs está rapidamente se tornando um
 
 ## ðŸ“– Guia de uso
 
-Guia completo (página de destino + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
+Guia completo (página de destino + passo a passo): **https://linnoff88-dev.github.io/arckhe-ODS/guia/**
 
 O ODS instala e conecta tudo o que você precisa para executar IA localmente, para que você não precise montar o Ollama, o Open WebUI, o n8n, o ComfyUI e as ferramentas de privacidade manualmente:
 

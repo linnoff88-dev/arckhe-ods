@@ -1,4 +1,4 @@
-**Idiomas:** [Português](README.pt.md)
+[![arckhe-ODS — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ODS/)
 
 <div align="center">
 
@@ -25,19 +25,19 @@ It should feel that way for everyone.
 
 </div>
 
-## ðŸ“– Guia de uso
+## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-ODS/guia/**
 
 ODS installs and wires together everything you need to run AI locally, so you do not have to assemble Ollama, Open WebUI, n8n, ComfyUI, and privacy tools by hand:
 
-- **Local model inference** â€” run open models on your own hardware
-- **ChatGPT-style web UI** â€” talk to your models from any browser
-- **Control dashboard** â€” manage models, services, setup, GPU status, and extensions from one place
-- **Voice, agents, and workflows** â€” build automations that can listen, speak, call tools, and get work done
-- **RAG and search** â€” connect local documents, private search, and retrieval workflows
-- **Image generation** â€” run local image tools without sending prompts to a hosted API
-- **Privacy and ops** â€” keep service auth, secrets, observability, and diagnostics in one local stack
+- **Local model inference** — run open models on your own hardware
+- **ChatGPT-style web UI** — talk to your models from any browser
+- **Control dashboard** — manage models, services, setup, GPU status, and extensions from one place
+- **Voice, agents, and workflows** — build automations that can listen, speak, call tools, and get work done
+- **RAG and search** — connect local documents, private search, and retrieval workflows
+- **Image generation** — run local image tools without sending prompts to a hosted API
+- **Privacy and ops** — keep service auth, secrets, observability, and diagnostics in one local stack
 
 No cloud required. No subscriptions required. Your prompts and data stay on your machine unless you choose otherwise. Cloud and hybrid API modes are optional when you want them.
 
@@ -80,7 +80,7 @@ After install, open **http://localhost:3000** and start chatting.
 
 > **API endpoint:** Linux Docker installs expose llama-server on **http://localhost:11434** by default (`OLLAMA_PORT`) while containers use `llama-server:8080`. macOS native Metal and Windows native/Lemonade paths use **http://localhost:8080** unless overridden. Open WebUI stays on **http://localhost:3000**.
 
-> **No GPU?** ODS also runs in cloud mode â€” same full stack, powered by OpenAI/Anthropic/Together APIs instead of local inference:
+> **No GPU?** ODS also runs in cloud mode — same full stack, powered by OpenAI/Anthropic/Together APIs instead of local inference:
 > ```bash
 > ./install.sh --cloud
 > ```
@@ -90,7 +90,7 @@ After install, open **http://localhost:3000** and start chatting.
 > WEBUI_PORT=9090 ./install.sh
 > ```
 
-**New here?** Read the [Friendly Guide](ods/docs/HOW-ODS-SERVER-WORKS.md) or [listen to the audio version](https://open.spotify.com/episode/40MvqJ41bC8cEgvUyOyE3K) â€” a complete walkthrough of what ODS is, how it works, and how to make it your own. No technical background needed.
+**New here?** Read the [Friendly Guide](ods/docs/HOW-ODS-SERVER-WORKS.md) or [listen to the audio version](https://open.spotify.com/episode/40MvqJ41bC8cEgvUyOyE3K) — a complete walkthrough of what ODS is, how it works, and how to make it your own. No technical background needed.
 
 ---
 
@@ -117,11 +117,11 @@ After install, open **http://localhost:3000** and start chatting.
 >
 > | Platform | Status |
 > |----------|--------|
-> | **Linux** (NVIDIA + AMD + Intel Arc) | **Supported** â€” install and run today |
-> | **Windows** (NVIDIA + AMD) | **Supported** â€” install and run today |
-> | **macOS** (Apple Silicon) | **Supported** â€” install and run today |
+> | **Linux** (NVIDIA + AMD + Intel Arc) | **Supported** — install and run today |
+> | **Windows** (NVIDIA + AMD) | **Supported** — install and run today |
+> | **macOS** (Apple Silicon) | **Supported** — install and run today |
 >
-> **Tested Linux distros:** Ubuntu 24.04/22.04, Debian 12, Linux Mint 21.3, Fedora 41+, Rocky Linux 9, Arch Linux, Manjaro, CachyOS, and openSUSE Tumbleweed. Other distros using apt, dnf, pacman, or zypper should also work â€” [open an issue](https://github.com/Osmantic/arckhe-ODS/issues) if yours doesn't.
+> **Tested Linux distros:** Ubuntu 24.04/22.04, Debian 12, Linux Mint 21.3, Fedora 41+, Rocky Linux 9, Arch Linux, Manjaro, CachyOS, and openSUSE Tumbleweed. Other distros using apt, dnf, pacman, or zypper should also work — [open an issue](https://github.com/Osmantic/arckhe-ODS/issues) if yours doesn't.
 >
 > **Release validation:** Operational changes run through a release-grade gate
 > that covers zero-prereq bootstrap, clean installs, product behavior,
@@ -141,25 +141,25 @@ After install, open **http://localhost:3000** and start chatting.
 
 ## Why ODS?
 
-A handful of companies control the vast majority of global AI traffic â€” and with it, your data, your costs, and your uptime. Every query you send to a centralized provider is business intelligence you donâ€™t own, running on infrastructure you donâ€™t control, priced on terms you canâ€™t negotiate.
+A handful of companies control the vast majority of global AI traffic — and with it, your data, your costs, and your uptime. Every query you send to a centralized provider is business intelligence you don’t own, running on infrastructure you don’t control, priced on terms you can’t negotiate.
 
-If AI is becoming critical infrastructure, it shouldnâ€™t be rented. Self-hosting local AI should be a sovereign human right, not a career choice.
+If AI is becoming critical infrastructure, it shouldn’t be rented. Self-hosting local AI should be a sovereign human right, not a career choice.
 
 Because running your own AI shouldn't require a CS degree and a weekend of debugging CUDA drivers. Right now, setting up local AI means stitching together a dozen projects, writing Docker configs from scratch, and praying everything talks to each other. Most people give up and go back to paying OpenAI.
 
 We built ODS so you don't have to.
 
-- **One command** â€” detects your GPU, picks the right model, generates credentials, launches everything
-- **Chatting in under 2 minutes** â€” bootstrap mode gives you a working model instantly while your full model downloads in the background
-- **Full service stack, pre-wired** â€” chat, agents, voice, workflows, search, RAG, image generation, privacy tools, observability, and developer tools. All talking to each other out of the box
-- **Fully moddable** â€” every service is an extension. Drop in a folder, run `ods enable`, done
+- **One command** — detects your GPU, picks the right model, generates credentials, launches everything
+- **Chatting in under 2 minutes** — bootstrap mode gives you a working model instantly while your full model downloads in the background
+- **Full service stack, pre-wired** — chat, agents, voice, workflows, search, RAG, image generation, privacy tools, observability, and developer tools. All talking to each other out of the box
+- **Fully moddable** — every service is an extension. Drop in a folder, run `ods enable`, done
 
 <details>
 <summary><b>Manual install (Linux)</b></summary>
 
 ```bash
 git clone https://github.com/Osmantic/ODS.git
-cd arckhe-ODS/ods
+cd ODS/ods
 ./install.sh
 ```
 
@@ -195,7 +195,7 @@ Requires Apple Silicon (M1+) and [Docker Desktop](https://www.docker.com/product
 
 ```bash
 git clone https://github.com/Osmantic/ODS.git
-cd arckhe-ODS/ods
+cd ODS/ods
 ./install.sh
 ```
 
@@ -210,38 +210,38 @@ See the [macOS Quickstart](ods/docs/MACOS-QUICKSTART.md) for details.
 ## What's In The Box
 
 ### Chat & Inference
-- **Open WebUI** â€” full-featured chat interface with conversation history, web search, document upload, and [30+ languages](https://docs.openwebui.com)
-- **llama-server** â€” high-performance LLM inference with continuous batching, auto-selected for your GPU; Linux Docker host API defaults to `localhost:11434`, native macOS/Windows paths use `localhost:8080`, and container API runs on `8080`
-- **LiteLLM** â€” API gateway supporting local/cloud/hybrid modes
-- **TEI Embeddings** â€” text embedding service for RAG and search workflows
+- **Open WebUI** — full-featured chat interface with conversation history, web search, document upload, and [30+ languages](https://docs.openwebui.com)
+- **llama-server** — high-performance LLM inference with continuous batching, auto-selected for your GPU; Linux Docker host API defaults to `localhost:11434`, native macOS/Windows paths use `localhost:8080`, and container API runs on `8080`
+- **LiteLLM** — API gateway supporting local/cloud/hybrid modes
+- **TEI Embeddings** — text embedding service for RAG and search workflows
 
 ### Voice
-- **Whisper** â€” speech-to-text
-- **Kokoro** â€” text-to-speech
+- **Whisper** — speech-to-text
+- **Kokoro** — text-to-speech
 
 ### Agents & Automation
-- **Hermes Agent** â€” default local-first autonomous/browser agent with memory, skills, and a magic-link-gated proxy
-- **OpenClaw** â€” deprecated legacy autonomous agent, still opt-in during the migration window
-- **n8n** â€” workflow automation with 400+ integrations (Slack, email, databases, APIs)
-- **APE** â€” Agent Policy Engine for auditing and governing autonomous tool calls
-- **OpenCode** â€” browser-based AI coding assistant wired to the local stack
-- **Memory Shepherd** â€” host/systemd helper for agent memory lifecycle management
+- **Hermes Agent** — default local-first autonomous/browser agent with memory, skills, and a magic-link-gated proxy
+- **OpenClaw** — deprecated legacy autonomous agent, still opt-in during the migration window
+- **n8n** — workflow automation with 400+ integrations (Slack, email, databases, APIs)
+- **APE** — Agent Policy Engine for auditing and governing autonomous tool calls
+- **OpenCode** — browser-based AI coding assistant wired to the local stack
+- **Memory Shepherd** — host/systemd helper for agent memory lifecycle management
 
 ### Knowledge & Search
-- **Qdrant** â€” vector database for retrieval-augmented generation (RAG)
-- **SearXNG** â€” self-hosted web search (no tracking)
-- **Perplexica** â€” deep research engine
-- **Brave Search** â€” optional paid Brave Search API integration
+- **Qdrant** — vector database for retrieval-augmented generation (RAG)
+- **SearXNG** — self-hosted web search (no tracking)
+- **Perplexica** — deep research engine
+- **Brave Search** — optional paid Brave Search API integration
 
 ### Creative
-- **ComfyUI** â€” node-based image generation
+- **ComfyUI** — node-based image generation
 
 ### Privacy & Ops
-- **Privacy Shield** â€” PII scrubbing proxy for API calls
-- **Dashboard** â€” real-time GPU metrics, service health, model management
-- **Dashboard API** â€” service health, setup, status, metrics, and management API behind the dashboard
-- **Token Spy** â€” token usage monitor for local and proxied LLM traffic
-- **Langfuse** â€” optional LLM observability and tracing
+- **Privacy Shield** — PII scrubbing proxy for API calls
+- **Dashboard** — real-time GPU metrics, service health, model management
+- **Dashboard API** — service health, setup, status, metrics, and management API behind the dashboard
+- **Token Spy** — token usage monitor for local and proxied LLM traffic
+- **Langfuse** — optional LLM observability and tracing
 
 ---
 
@@ -304,7 +304,7 @@ No waiting for large downloads. ODS uses bootstrap mode by default:
 1. Downloads a tiny 1.5B model in under a minute
 2. You start chatting immediately
 3. The full model downloads in the background
-4. Hot-swap to the full model when it's ready â€” zero downtime
+4. Hot-swap to the full model when it's ready — zero downtime
 
 The bootstrap model starts with a 64K context window so Hermes can work during the first session. After the background download finishes, ODS swaps to the full model and restores the Hermes/full-model context target.
 
@@ -344,13 +344,13 @@ Or restart the container directly from the installed `ods` directory:
 docker compose restart llama-server
 ```
 
-Rollback is automatic â€” if a new model fails to load, ODS reverts to your previous model.
+Rollback is automatic — if a new model fails to load, ODS reverts to your previous model.
 
 ---
 
 ## Extensibility
 
-ODS is designed to be modded. Every service is an extension â€” a folder with a `manifest.yaml` and a `compose.yaml`. The dashboard, CLI, health checks, and compose stack all discover extensions automatically.
+ODS is designed to be modded. Every service is an extension — a folder with a `manifest.yaml` and a `compose.yaml`. The dashboard, CLI, health checks, and compose stack all discover extensions automatically.
 
 ```
 extensions/services/
@@ -365,7 +365,7 @@ ods disable my-service    # Disable it
 ods list                  # See everything
 ```
 
-The installer itself is modular â€” 19 library modules, a shared service registry, and 13 ordered phases. Want to add a hardware tier, swap a default model, or skip a phase? Start with the installer architecture map so you update the Linux, macOS, Windows, upgrade, and host-agent writers together.
+The installer itself is modular — 19 library modules, a shared service registry, and 13 ordered phases. Want to add a hardware tier, swap a default model, or skip a phase? Start with the installer architecture map so you update the Linux, macOS, Windows, upgrade, and host-agent writers together.
 
 [Full extension guide](ods/docs/EXTENSIONS.md) | [Installer architecture](ods/docs/INSTALLER-ARCHITECTURE.md)
 
@@ -403,7 +403,7 @@ Other tools get you part of the way. ODS gets you the whole way.
 
 | | ODS | Ollama + Open WebUI | LocalAI |
 |---|:---:|:---:|:---:|
-| **Scope** | Full AI stack â€” inference to agents to workflows | LLM + chat | LLM only |
+| **Scope** | Full AI stack — inference to agents to workflows | LLM + chat | LLM only |
 | One-command install | Everything, auto-configured | LLM + chat only | LLM only |
 | Hardware auto-detect + model selection | NVIDIA + AMD Strix Halo + Apple Silicon + Intel Arc + CPU/cloud fallback | No | No |
 | AMD APU unified memory support | Platform-specific accelerated backend, selected by installer | Partial (Vulkan) | No |
@@ -456,7 +456,7 @@ ODS has been recognized by the local AI and developer community, including AMD F
 
 ## License
 
-Apache 2.0 â€” Use it, modify it, ship it. See [LICENSE](LICENSE).
+Apache 2.0 — Use it, modify it, ship it. See [LICENSE](LICENSE).
 
 ---
 
@@ -465,7 +465,3 @@ Apache 2.0 â€” Use it, modify it, ship it. See [LICENSE](LICENSE).
 *Built by [Osmantic](https://github.com/Osmantic) and the growing resistance that refuses to rent what should be owned.*
 
 </div>
-
----
-
-Projeto  - ARCKHÉe
