@@ -19,7 +19,7 @@
 
 ```bash
 git clone https://github.com/Osmantic/ODS.git
-cd ODS/ods
+cd arckhe-ODS/ods
 ./install.sh
 ```
 

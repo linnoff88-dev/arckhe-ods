@@ -21,13 +21,13 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 FAKE_ODS="$TMP/ods"
-mkdir -p "$FAKE_ODS/.backups"
+mkdir -p "$FAKE_arckhe-ODS/.backups"
 # minimal marker so 'is this a ODS dir' check passes
-mkdir -p "$FAKE_ODS/data"
+mkdir -p "$FAKE_arckhe-ODS/data"
 
 # Create a minimal backup (manifest only, no data dirs)
 BID="20260101-000000"
-B="$FAKE_ODS/.backups/$BID"
+B="$FAKE_arckhe-ODS/.backups/$BID"
 mkdir -p "$B"
 cat > "$B/manifest.json" <<'JSON'
 {

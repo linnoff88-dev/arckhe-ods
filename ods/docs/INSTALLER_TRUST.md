@@ -19,7 +19,7 @@ curl -fsSL https://install.osmantic.com/ods.sh | bash
 The Osmantic Worker proxies the current bootstrap from:
 
 ```text
-https://raw.githubusercontent.com/Osmantic/ODS/main/ods/get-ods.sh
+https://raw.githubusercontent.com/Osmantic/arckhe-ODS/main/ods/get-ods.sh
 ```
 
 Canonical `/ods.sh` and explicit `/ods/main.sh` aliases serve the same mutable
@@ -117,7 +117,7 @@ For an immutable copy of only the bootstrap file, replace
 `AUDITED_COMMIT_SHA` in this URL:
 
 ```text
-https://raw.githubusercontent.com/Osmantic/ODS/AUDITED_COMMIT_SHA/ods/get-ods.sh
+https://raw.githubusercontent.com/Osmantic/arckhe-ODS/AUDITED_COMMIT_SHA/ods/get-ods.sh
 ```
 
 A commit-specific bootstrap URL does not by itself make the complete install
@@ -161,7 +161,7 @@ Compare it to repository `main`:
 
 ```bash
 curl -fsSLo main-get-ods.sh \
-  https://raw.githubusercontent.com/Osmantic/ODS/main/ods/get-ods.sh
+  https://raw.githubusercontent.com/Osmantic/arckhe-ODS/main/ods/get-ods.sh
 cmp get-ods.sh main-get-ods.sh
 ```
 

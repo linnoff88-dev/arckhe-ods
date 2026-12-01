@@ -794,7 +794,7 @@ _verify_macos_dashboard_host_agent() {
     done
 
     ai_err "Dashboard container cannot reach the authenticated host agent at ${host}:${port}."
-    ai "  Host log:   $HOME/Library/Logs/ODS/ods-host-agent.log"
+    ai "  Host log:   $HOME/Library/Logs/arckhe-ODS/ods-host-agent.log"
     [[ "$bridge_enabled" == "true" ]] && ai "  Bridge log: $HOST_AGENT_BRIDGE_LOG"
     return 1
 }
@@ -2749,9 +2749,9 @@ for service in (data.get("services") or {}).values():
         <false/>
     </dict>
     <key>StandardOutPath</key>
-    <string>${HOME}/Library/Logs/ODS/opencode-web.log</string>
+    <string>${HOME}/Library/Logs/arckhe-ODS/opencode-web.log</string>
     <key>StandardErrorPath</key>
-    <string>${HOME}/Library/Logs/ODS/opencode-web.log</string>
+    <string>${HOME}/Library/Logs/arckhe-ODS/opencode-web.log</string>
 </dict>
 </plist>
 PLIST_EOF
@@ -2828,9 +2828,9 @@ if [[ -f "${INSTALL_DIR}/bin/ods-host-agent.py" ]] && [[ -n "$AGENT_PYTHON" ]]; 
         <false/>
     </dict>
     <key>StandardOutPath</key>
-    <string>${HOME}/Library/Logs/ODS/ods-host-agent.log</string>
+    <string>${HOME}/Library/Logs/arckhe-ODS/ods-host-agent.log</string>
     <key>StandardErrorPath</key>
-    <string>${HOME}/Library/Logs/ODS/ods-host-agent.log</string>
+    <string>${HOME}/Library/Logs/arckhe-ODS/ods-host-agent.log</string>
 </dict>
 </plist>
 AGENT_PLIST_EOF
@@ -2860,7 +2860,7 @@ AGENT_PLIST_EOF
             ai_ok "ODS host agent installed (LaunchAgent, port ${ODS_AGENT_PORT})"
         else
             ai_warn "ODS host agent loaded but not responding on :${ODS_AGENT_PORT} after 10s."
-            ai_warn "  Log:         tail -F ~/Library/Logs/ODS/ods-host-agent.log"
+            ai_warn "  Log:         tail -F ~/Library/Logs/arckhe-ODS/ods-host-agent.log"
             ai_warn "  Force start: launchctl kickstart -p gui/\$(id -u)/${ODS_AGENT_PLIST_LABEL}"
             ai_warn "  Dashboard model + extension actions will fail until the agent comes up."
         fi

@@ -13,8 +13,8 @@ def test_github_release_urls_use_canonical_repository():
     import routers.updates as updates_mod
 
     assert updates_mod._GITHUB_REPOSITORY == "Osmantic/ODS"
-    assert updates_mod._GITHUB_RELEASES_API == "https://api.github.com/repos/Osmantic/ODS/releases"
-    assert updates_mod._GITHUB_RELEASES_PAGE == "https://github.com/Osmantic/ODS/releases"
+    assert updates_mod._GITHUB_RELEASES_API == "https://api.github.com/repos/Osmantic/arckhe-ODS/releases"
+    assert updates_mod._GITHUB_RELEASES_PAGE == "https://github.com/Osmantic/arckhe-ODS/releases"
 
 
 def test_get_version_requires_auth(test_client):

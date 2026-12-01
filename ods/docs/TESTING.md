@@ -103,7 +103,7 @@ sudo ufw route allow in on incusbr0 from any to any
 Use the Docker runner for every fleet run:
 
 ```bash
-cd ~/ODS/ods
+cd ~/arckhe-ODS/ods
 tests/fleet-multi-distro.sh --pull
 ```
 

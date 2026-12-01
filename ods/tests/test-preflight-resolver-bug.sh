@@ -13,18 +13,18 @@ trap 'rm -rf "$TEMP_WORKSPACE"' EXIT
 
 # Create temporary ODS root directory
 TEMP_ODS="$TEMP_WORKSPACE/ods"
-mkdir -p "$TEMP_ODS/lib"
-mkdir -p "$TEMP_ODS/scripts"
+mkdir -p "$TEMP_arckhe-ODS/lib"
+mkdir -p "$TEMP_arckhe-ODS/scripts"
 
 # Create a mock python-cmd.sh
-cat > "$TEMP_ODS/lib/python-cmd.sh" <<'EOF'
+cat > "$TEMP_arckhe-ODS/lib/python-cmd.sh" <<'EOF'
 ods_detect_python_cmd() {
   echo "$MOCK_PYTHON"
 }
 EOF
 
 # Copy the real preflight-engine.sh to our mock location
-cp "$ROOT_DIR/scripts/preflight-engine.sh" "$TEMP_ODS/scripts/"
+cp "$ROOT_DIR/scripts/preflight-engine.sh" "$TEMP_arckhe-ODS/scripts/"
 
 # Create a mock python script that preflight-engine.sh should run
 MOCK_PYTHON_BIN="$TEMP_WORKSPACE/mock_python"
@@ -53,7 +53,7 @@ chmod +x "$MASK_DIR/python3" "$MASK_DIR/python"
 
 echo "Running preflight-engine.sh with --script-dir $TEMP_ODS"
 set +e
-OUTPUT=$(PATH="$MASK_DIR:$PATH" bash "$TEMP_ODS/scripts/preflight-engine.sh" \
+OUTPUT=$(PATH="$MASK_DIR:$PATH" bash "$TEMP_arckhe-ODS/scripts/preflight-engine.sh" \
   --report "$TEMP_WORKSPACE/report.json" \
   --script-dir "$TEMP_ODS" \
   --tier 1 \

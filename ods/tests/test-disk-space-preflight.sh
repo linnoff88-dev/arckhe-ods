@@ -36,10 +36,10 @@ chmod +x "$STUB_BIN/df"
 
 # Create a minimal fake ODS dir with some data so the estimated size is > ~0
 FAKE_ODS="$TMP/ods"
-mkdir -p "$FAKE_ODS/data/open-webui"
-mkdir -p "$FAKE_ODS/.backups"
-echo test > "$FAKE_ODS/.version"
-echo hello > "$FAKE_ODS/data/open-webui/file.txt"
+mkdir -p "$FAKE_arckhe-ODS/data/open-webui"
+mkdir -p "$FAKE_arckhe-ODS/.backups"
+echo test > "$FAKE_arckhe-ODS/.version"
+echo hello > "$FAKE_arckhe-ODS/data/open-webui/file.txt"
 
 info "Backup should fail preflight when disk is low"
 set +e
@@ -56,7 +56,7 @@ pass "Backup preflight blocks low-space backup"
 
 # Create a minimal backup directory for restore size estimation
 BID="20260101-000000"
-B="$FAKE_ODS/.backups/$BID"
+B="$FAKE_arckhe-ODS/.backups/$BID"
 mkdir -p "$B"
 cat > "$B/manifest.json" <<'JSON'
 {

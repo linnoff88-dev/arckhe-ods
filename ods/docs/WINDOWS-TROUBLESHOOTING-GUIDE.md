@@ -559,7 +559,7 @@ docker info
 ### Where to Get Help
 
 1. **ODS Discord:** https://discord.gg/clawd
-2. **GitHub Issues:** https://github.com/Osmantic/ODS/issues
+2. **GitHub Issues:** https://github.com/Osmantic/arckhe-ODS/issues
 
 ### What to Include When Asking for Help
 

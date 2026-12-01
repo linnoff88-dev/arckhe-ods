@@ -24,19 +24,19 @@ trap 'rm -rf "$TMP_ROOT"' EXIT
 
 # Create a minimal fake ODS directory with some data
 FAKE_ODS="$TMP_ROOT/ods"
-mkdir -p "$FAKE_ODS/data/open-webui"
-mkdir -p "$FAKE_ODS/config"
+mkdir -p "$FAKE_arckhe-ODS/data/open-webui"
+mkdir -p "$FAKE_arckhe-ODS/config"
 
 # ods-backup.sh sources lib/rsync.sh relative to ODS_DIR
-mkdir -p "$FAKE_ODS/lib"
-cp "$SCRIPT_DIR/../lib/rsync.sh" "$FAKE_ODS/lib/"
+mkdir -p "$FAKE_arckhe-ODS/lib"
+cp "$SCRIPT_DIR/../lib/rsync.sh" "$FAKE_arckhe-ODS/lib/"
 
 # Required by create_manifest()
-echo "test" > "$FAKE_ODS/.version"
+echo "test" > "$FAKE_arckhe-ODS/.version"
 
 # Add files
-echo "hello" > "$FAKE_ODS/data/open-webui/file.txt"
-echo "world" > "$FAKE_ODS/config/settings.json"
+echo "hello" > "$FAKE_arckhe-ODS/data/open-webui/file.txt"
+echo "world" > "$FAKE_arckhe-ODS/config/settings.json"
 
 BACKUPS_DIR="$TMP_ROOT/backups"
 
