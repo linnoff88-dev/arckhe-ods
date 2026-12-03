@@ -1,4 +1,4 @@
-# arckhe-ODS — ARCKHÉ AI
+# arckhe-ods — ARCKHÉ AI
 
 > Tradução para português do README original. [English](README.md)
 
@@ -19,8 +19,8 @@
 A configuração de servidores de IA e homelabs está rapidamente se tornando um problema resolvido. Deveria ser assim para todos.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![GitHub Stars](https://img.shields.io/github/stars/Osmantic/ODS)](https://github.com/Osmantic/arckhe-ODS/stargazers)
-[![Release](https://img.shields.io/github/v/release/Osmantic/ODS)](https://github.com/Osmantic/arckhe-ODS/releases)
+[![GitHub Stars](https://img.shields.io/github/stars/Osmantic/ODS)](https://github.com/Osmantic/arckhe-ods/stargazers)
+[![Release](https://img.shields.io/github/v/release/Osmantic/ODS)](https://github.com/Osmantic/arckhe-ods/releases)
 
 [![Watch the demo](https://img.shields.io/badge/Demo-Watch%20on%20YouTube-red?logo=youtube)](https://youtu.be/nO8xFNHX-HA)
 
@@ -28,7 +28,7 @@ A configuração de servidores de IA e homelabs está rapidamente se tornando um
 
 ## ðŸ“– Guia de uso
 
-Guia completo (página de destino + passo a passo): **https://linnoff88-dev.github.io/arckhe-ODS/guia/**
+Guia completo (página de destino + passo a passo): **https://linnoff88-dev.github.io/arckhe-ods/guia/**
 
 O ODS instala e conecta tudo o que você precisa para executar IA localmente, para que você não precise montar o Ollama, o Open WebUI, o n8n, o ComfyUI e as ferramentas de privacidade manualmente:
 
@@ -103,7 +103,7 @@ Após a instalação, abra **http://localhost:3000** e comece a conversar.
 > | **Windows** (NVIDIA + AMD) | **Supported** â€” install and run today |
 > | **macOS** (Apple Silicon) | **Supported** â€” install and run today |
 >
-> **Tested Linux distros:** Ubuntu 24.04/22.04, Debian 12, Linux Mint 21.3, Fedora 41+, Rocky Linux 9, Arch Linux, Manjaro, CachyOS, and openSUSE Tumbleweed. Other distros using apt, dnf, pacman, or zypper should also work â€” [open an issue](https://github.com/Osmantic/arckhe-ODS/issues) if yours doesn't.
+> **Tested Linux distros:** Ubuntu 24.04/22.04, Debian 12, Linux Mint 21.3, Fedora 41+, Rocky Linux 9, Arch Linux, Manjaro, CachyOS, and openSUSE Tumbleweed. Other distros using apt, dnf, pacman, or zypper should also work â€” [open an issue](https://github.com/Osmantic/arckhe-ods/issues) if yours doesn't.
 >
 > **Release validation:** Operational changes run through a release-grade gate
 > that covers zero-prereq bootstrap, clean installs, product behavior,
@@ -139,7 +139,7 @@ Todos se comunicam entre si prontos para uso – **Totalmente personalizável** 
 
 ```bash
 git clone https://github.com/Osmantic/ODS.git
-cd arckhe-ODS/ods
+cd arckhe-ods/ods
 ./install.sh
 ```
 
@@ -173,7 +173,7 @@ Requer Apple Silicon (M1+) e [Docker Desktop](https://www.docker.com/products/do
 
 ```bash
 git clone https://github.com/Osmantic/ODS.git
-cd arckhe-ODS/ods
+cd arckhe-ods/ods
 ./install.sh
 ```
 

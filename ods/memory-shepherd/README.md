@@ -53,7 +53,7 @@ Each reset cycle:
 ```bash
 # Clone the repo
 git clone https://github.com/Osmantic/ODS.git
-cd arckhe-ODS/memory-shepherd
+cd arckhe-ods/memory-shepherd
 
 # Create your config from the example
 cp memory-shepherd.conf.example memory-shepherd.conf

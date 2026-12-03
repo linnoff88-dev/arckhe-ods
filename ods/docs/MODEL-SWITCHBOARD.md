@@ -4,7 +4,7 @@ Date: 2026-07-19
 
 Last audited: 2026-07-19; refreshed 2026-07-20 against post-merge `main` `5dd6f72d` (77-PR fix sweep + #1888 + #1766 + #1711 + #1887 + #1724 all merged)
 
-Status: proposed implementation stack. The lifecycle foundation ([#1711](https://github.com/Osmantic/arckhe-ODS/pull/1711)), swap-safety manifest contract ([#1766](https://github.com/Osmantic/arckhe-ODS/pull/1766)), transactional swap sync ([#1887](https://github.com/Osmantic/arckhe-ODS/pull/1887)), and model management UI/actions ([#1724](https://github.com/Osmantic/arckhe-ODS/pull/1724)) are already merged; the state store, data plane, reconciler, and consumer migrations in this plan are not implemented.
+Status: proposed implementation stack. The lifecycle foundation ([#1711](https://github.com/Osmantic/arckhe-ods/pull/1711)), swap-safety manifest contract ([#1766](https://github.com/Osmantic/arckhe-ods/pull/1766)), transactional swap sync ([#1887](https://github.com/Osmantic/arckhe-ods/pull/1887)), and model management UI/actions ([#1724](https://github.com/Osmantic/arckhe-ods/pull/1724)) are already merged; the state store, data plane, reconciler, and consumer migrations in this plan are not implemented.
 
 Goal of record (local planning source): `C:\Users\conta\Desktop\ODS-MODEL-SWAP-DESIGN.md`
 
@@ -12,7 +12,7 @@ Portability rule: the absolute paths in this header are evidence pointers for th
 
 Research inputs:
 
-- ODS PR [#1724](https://github.com/Osmantic/arckhe-ODS/pull/1724): merged into `main` 2026-07-19 (merge commit `5dd6f72d`); its former integration-vehicle role is retired
+- ODS PR [#1724](https://github.com/Osmantic/arckhe-ods/pull/1724): merged into `main` 2026-07-19 (merge commit `5dd6f72d`); its former integration-vehicle role is retired
 - ODS GitHub `main` at `5dd6f72d` (contains the merged 77-PR fix sweep, #1888, #1766, #1711, #1887 content, and #1724)
 - Fleet harness `main` at `cb84c609fe897c1361967a844521fae7ab830848`
 - Lemonade `main` at `16dc27d2f3e249f2d826c97cde3f742df3b9d593`
@@ -23,7 +23,7 @@ Research inputs:
 - [Lemonade filtered-classifier bug #2748](https://github.com/lemonade-sdk/lemonade/issues/2748)
 - [Lemonade v11.0.0 release](https://github.com/lemonade-sdk/lemonade/releases/tag/v11.0.0)
 - [Lemonade router same-name re-pull fix #2703](https://github.com/lemonade-sdk/lemonade/pull/2703), commit `5cf1fd76d47a35cc5d413aa7e59bf7e2a74ba61f`
-- [ODS swap-safety contract PR #1766](https://github.com/Osmantic/arckhe-ODS/pull/1766)
+- [ODS swap-safety contract PR #1766](https://github.com/Osmantic/arckhe-ods/pull/1766)
 - [LiteLLM proxy documentation](https://docs.litellm.ai/)
 
 The SHAs above freeze the research snapshot only. Each implementation PR must branch from the then-current pushed `main`, record its own base SHA in the PR body, and rerun conflict/reference checks.
@@ -264,14 +264,14 @@ The harness obtains the candidate list, compatibility decision, reason codes, an
 
 | PR | Decision | Reason |
 |---|---|---|
-| [#1711](https://github.com/Osmantic/arckhe-ODS/pull/1711) | Landed prerequisite | Its lifecycle lock, host-agent hardening, and model-management foundations are reused. |
-| [#1766](https://github.com/Osmantic/arckhe-ODS/pull/1766) | Landed prerequisite | It already defines `ods/current`, manifest LLM consumption, `route`, `pinning`, capability floors, and dynamic probe discovery. Keep `pinning: none` for stable-alias consumers; do not introduce a conflicting `stable_alias` enum. |
-| [#1724](https://github.com/Osmantic/arckhe-ODS/pull/1724) | Merged into `main` 2026-07-19 | Its model run/delete actions, bootstrap-download activation conflict guard, and Windows Lemonade runtime-ensure endpoint are on `main`. New slices target `main` directly and fleet-test from their own pushed branches. |
-| [#1887](https://github.com/Osmantic/arckhe-ODS/pull/1887) | Landed prerequisite; its consumer stages are superseded by this series | Its activation transaction, lifecycle lock, snapshot/rollback proof machinery, and container-state tracking are reused by PRs 1-2. Its per-consumer rewrite stages (Hermes patch, Perplexica sync, OpenCode rewrite, OpenClaw recreate, LiteLLM refresh) are exactly what PRs 4A-5C migrate away from and PR 7 deletes; no new hardening of those stages should merge while this series is active. |
-| [#1782](https://github.com/Osmantic/arckhe-ODS/pull/1782) | Closed; absorb only its regression test | Its proposed implementation regenerated YAML and restarted LiteLLM. PR 3 removes the need for that behavior; port the failing CLI-to-LiteLLM test into PR 7 and do not reopen the implementation. |
-| [#1787](https://github.com/Osmantic/arckhe-ODS/pull/1787) | Existing behavior prerequisite for HipFire adapter work | It has been reduced to 22 files/+1.3k lines. PRs 1 and 3 do not wait for it. Before PR 2C starts, either #1787 is merged and HipFire becomes a required adapter, or PR 2C explicitly excludes HipFire and records #1787 as its blocking dependency. No duplicate HipFire route implementation. |
-| [#1896](https://github.com/Osmantic/arckhe-ODS/pull/1896) | Land independently after its current dependencies are cleaned up | HF acquisition is complementary. PR 8 consumes pull receipts and delete semantics when available, but the switchboard must not depend on its current 55-file branch. |
-| [#1751](https://github.com/Osmantic/arckhe-ODS/pull/1751) / [#1752](https://github.com/Osmantic/arckhe-ODS/pull/1752) | Landed prerequisites | Brave compose and Lemonade stem-alias fixes remain valid. |
+| [#1711](https://github.com/Osmantic/arckhe-ods/pull/1711) | Landed prerequisite | Its lifecycle lock, host-agent hardening, and model-management foundations are reused. |
+| [#1766](https://github.com/Osmantic/arckhe-ods/pull/1766) | Landed prerequisite | It already defines `ods/current`, manifest LLM consumption, `route`, `pinning`, capability floors, and dynamic probe discovery. Keep `pinning: none` for stable-alias consumers; do not introduce a conflicting `stable_alias` enum. |
+| [#1724](https://github.com/Osmantic/arckhe-ods/pull/1724) | Merged into `main` 2026-07-19 | Its model run/delete actions, bootstrap-download activation conflict guard, and Windows Lemonade runtime-ensure endpoint are on `main`. New slices target `main` directly and fleet-test from their own pushed branches. |
+| [#1887](https://github.com/Osmantic/arckhe-ods/pull/1887) | Landed prerequisite; its consumer stages are superseded by this series | Its activation transaction, lifecycle lock, snapshot/rollback proof machinery, and container-state tracking are reused by PRs 1-2. Its per-consumer rewrite stages (Hermes patch, Perplexica sync, OpenCode rewrite, OpenClaw recreate, LiteLLM refresh) are exactly what PRs 4A-5C migrate away from and PR 7 deletes; no new hardening of those stages should merge while this series is active. |
+| [#1782](https://github.com/Osmantic/arckhe-ods/pull/1782) | Closed; absorb only its regression test | Its proposed implementation regenerated YAML and restarted LiteLLM. PR 3 removes the need for that behavior; port the failing CLI-to-LiteLLM test into PR 7 and do not reopen the implementation. |
+| [#1787](https://github.com/Osmantic/arckhe-ods/pull/1787) | Existing behavior prerequisite for HipFire adapter work | It has been reduced to 22 files/+1.3k lines. PRs 1 and 3 do not wait for it. Before PR 2C starts, either #1787 is merged and HipFire becomes a required adapter, or PR 2C explicitly excludes HipFire and records #1787 as its blocking dependency. No duplicate HipFire route implementation. |
+| [#1896](https://github.com/Osmantic/arckhe-ods/pull/1896) | Land independently after its current dependencies are cleaned up | HF acquisition is complementary. PR 8 consumes pull receipts and delete semantics when available, but the switchboard must not depend on its current 55-file branch. |
+| [#1751](https://github.com/Osmantic/arckhe-ods/pull/1751) / [#1752](https://github.com/Osmantic/arckhe-ods/pull/1752) | Landed prerequisites | Brave compose and Lemonade stem-alias fixes remain valid. |
 
 ### 4.1 Requirement ownership
 
@@ -614,7 +614,7 @@ Primary changes:
 - Fresh installers may create the bootstrap runtime/env before the agent exists, but installation is not complete until the host agent starts, reconstructs/proves initial state, and returns a matching `GET /v1/model/state`. Full-model promotion uses the normal activation endpoint.
 - Remove per-swap LiteLLM regeneration/restart, Hermes patching, Perplexica sync, OpenCode rewrite, and OpenClaw recreation code already made obsolete by PRs 3-5.
 - Keep `.env` and `models.ini` projections for external compatibility for one release, generated from state after route commit.
-- Port [#1782](https://github.com/Osmantic/arckhe-ODS/pull/1782)'s regression test. That PR closed without landing; remove equivalent restart behavior only if it entered `main` through another PR.
+- Port [#1782](https://github.com/Osmantic/arckhe-ods/pull/1782)'s regression test. That PR closed without landing; remove equivalent restart behavior only if it entered `main` through another PR.
 
 Ownership rule:
 

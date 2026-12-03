@@ -301,7 +301,7 @@ When the full model finishes, the system swaps it in automatically — you don't
 
 1. This documentation
 2. `TROUBLESHOOTING.md` for common issues
-3. GitHub Issues: https://github.com/Osmantic/arckhe-ODS/issues
+3. GitHub Issues: https://github.com/Osmantic/arckhe-ods/issues
 4. Discord community (link in README)
 
 ---

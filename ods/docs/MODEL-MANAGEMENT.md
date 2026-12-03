@@ -179,7 +179,7 @@ runtime routing before restarting the inference service.
 
 On Lemonade installs, loading a model directly inside the Lemonade app only
 changes Lemonade's current runtime state. It does not update ODS's
-`.env` or LiteLLM routing. Open WebUI talks through arckhe-ODS/LiteLLM, so
+`.env` or LiteLLM routing. Open WebUI talks through arckhe-ods/LiteLLM, so
 its next chat can ask for the persisted ODS model and Lemonade may
 unload the model you opened manually. Use Dashboard -> Models -> Load when you
 want Open WebUI and other ODS clients to keep using the local GGUF.
