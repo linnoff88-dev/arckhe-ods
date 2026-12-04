@@ -85,8 +85,8 @@
             </ul>
             <ul>
                 <li><a href="/">Dashboard</a></li>
-                <li><a href="/models">Models</a></li>
-                <li><a href="/agents">Agents</a></li>
+                <li><a href="/">Models</a></li>
+                <li><a href="/">Agents</a></li>
             </ul>
         </nav>
 
@@ -98,7 +98,7 @@
         </header>
 
         <!-- Auto-refresh metrics every 5 seconds -->
-        <div hx-get="/api/agents/metrics" 
+        <div hx-get="/api//metrics" 
              hx-trigger="load, every 5s"
              hx-swap="innerHTML"
              id="metrics-container">
