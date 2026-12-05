@@ -1,205 +1,35 @@
-<!-- Model Manager UI for ODS Dashboard -->
-<!-- Mission: M2 (Model Management System) -->
-
-<div id="model-manager" class="page-section">
-    <h2>🤖 Model Manager</h2>
-    <p>Download and manage local LLM models. All models run 100% locally on your hardware.</p>
-    
-    <!-- Available Models -->
-    <div class="model-section">
-        <h3>Available Models</h3>
-        <div id="available-models" class="model-grid">
-            <!-- Populated by JS -->
-        </div>
-    </div>
-    
-    <!-- Downloaded Models -->
-    <div class="model-section">
-        <h3>Downloaded Models</h3>
-        <div id="downloaded-models" class="model-list">
-            <!-- Populated by JS -->
-        </div>
-    </div>
-    
-    <!-- Active Model -->
-    <div class="model-section">
-        <h3>Active Model</h3>
-        <div id="active-model" class="active-model-card">
-            <div class="model-info">
-                <span class="model-name">Loading...</span>
-                <span class="model-status">Checking llama-server...</span>
-            </div>
-        </div>
-    </div>
-</div>
-
-<style>
-.model-section {
-    margin: 2rem 0;
-    padding: 1.5rem;
-    background: var(--bg-secondary);
-    border-radius: 12px;
-}
-
-.model-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1rem;
-    margin-top: 1rem;
-}
-
-.model-card {
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 1rem;
-    transition: all 0.2s;
-}
-
-.model-card:hover {
-    border-color: var(--accent-color);
-    transform: translateY(-2px);
-}
-
-.model-card.downloaded {
-    border-color: var(--success-color);
-}
-
-.model-name {
-    font-weight: 600;
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-}
-
-.model-meta {
-    display: flex;
-    gap: 1rem;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    margin-bottom: 0.5rem;
-}
-
-.model-description {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-}
-
-.model-actions {
-    display: flex;
-    gap: 0.5rem;
-}
-
-.model-btn {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: all 0.2s;
-}
-
-.model-btn.download {
-    background: var(--accent-color);
-    color: white;
-}
-
-.model-btn.download:hover {
-    background: var(--accent-hover);
-}
-
-.model-btn.switch {
-    background: var(--success-color);
-    color: white;
-}
-
-.model-btn.delete {
-    background: var(--danger-color);
-    color: white;
-}
-
-.model-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    margin-top: 1rem;
-}
-
-.model-list-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1rem;
-    background: var(--bg-primary);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-}
-
-.model-list-item.active {
-    border-color: var(--success-color);
-    background: rgba(34, 197, 94, 0.1);
-}
-
-.active-model-card {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem;
-    background: var(--bg-primary);
-    border: 2px solid var(--success-color);
-    border-radius: 8px;
-    margin-top: 1rem;
-}
-
-.vram-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    padding: 0.25rem 0.5rem;
-    background: var(--bg-secondary);
-    border-radius: 4px;
-    font-size: 0.85rem;
-}
-
-.vram-sufficient {
-    color: var(--success-color);
-}
-
-.vram-insufficient {
-    color: var(--danger-color);
-}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-
-<script>
-// Model Manager UI Logic
+<script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <div id="model-manager" class="page-section"> <h2>🤖 Model Manager</h2> <p>Download and manage local LLM models. All models run 100% locally on your hardware.</p> <div class="model-section"> <h3>Available Models</h3> <div id="available-models" class="model-grid"> </div> </div> <div class="model-section"> <h3>Downloaded Models</h3> <div id="downloaded-models" class="model-list"> </div> </div> <div class="model-section"> <h3>Active Model</h3> <div id="active-model" class="active-model-card"> <div class="model-info"> <span class="model-name">Loading...</span> <span class="model-status">Checking llama-server...</span> </div> </div> </div> </div> <style>.model-section{margin:2rem 0;padding:1.5rem;background:var(--bg-secondary);border-radius:12px}.model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1rem}.model-card{background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px;padding:1rem;transition:all .2s}.model-card:hover{border-color:var(--accent-color);transform:translateY(-2px)}.model-card.downloaded{border-color:var(--success-color)}.model-name{font-weight:600;font-size:1.1rem;margin-bottom:.5rem}.model-meta{display:flex;gap:1rem;color:var(--text-secondary);font-size:.9rem;margin-bottom:.5rem}.model-description{color:var(--text-secondary);font-size:.9rem;margin-bottom:1rem}.model-actions{display:flex;gap:.5rem}.model-btn{padding:.5rem 1rem;border:none;border-radius:6px;cursor:pointer;font-size:.9rem;transition:all .2s}.model-btn.download{background:var(--accent-color);color:#fff}.model-btn.download:hover{background:var(--accent-hover)}.model-btn.switch{background:var(--success-color);color:#fff}.model-btn.delete{background:var(--danger-color);color:#fff}.model-list{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}.model-list-item{display:flex;justify-content:space-between;align-items:center;padding:1rem;background:var(--bg-primary);border:1px solid var(--border-color);border-radius:8px}.model-list-item.active{border-color:var(--success-color);background:rgba(34,197,94,.1)}.active-model-card{display:flex;justify-content:space-between;align-items:center;padding:1.5rem;background:var(--bg-primary);border:2px solid var(--success-color);border-radius:8px;margin-top:1rem}.vram-indicator{display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .5rem;background:var(--bg-secondary);border-radius:4px;font-size:.85rem}.vram-sufficient{color:var(--success-color)}.vram-insufficient{color:var(--danger-color)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> <script> // Model Manager UI Logic
 // HTML escape function to prevent XSS
 function escapeHtml(text) {
     const map = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'};
@@ -381,5 +211,4 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('model-manager')) {
         ModelManager.init();
     }
-});
-</script>
+}); </script> 
