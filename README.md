@@ -1,4 +1,4 @@
-[![arckhe-ods — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ods/)
+[![arckhe-ods — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ods/guia/)
 
 <div align="center">
 
