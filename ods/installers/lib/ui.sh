@@ -121,7 +121,7 @@ show_phase() {
   bootline
 }
 
-# CARCKHÉtic boot splash
+# CINEMAtic boot splash
 show_stranger_boot() {
   clear 2>/dev/null || true
   echo ""
